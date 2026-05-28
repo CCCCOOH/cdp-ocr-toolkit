@@ -1,0 +1,15 @@
+{
+  "name": "cdp-ocr-toolkit",
+  "version": "1.0.0",
+  "description": "Browser screenshot via CDP + OCR via macOS Vision framework. Extract text from web pages without third-party OCR services.",
+  "main": "scripts/cdp_screenshot.js",
+  "scripts": {
+    "screenshot": "node scripts/cdp_screenshot.js",
+    "list-pages": "curl -s http://localhost:9222/json | node -e \"process.stdin.on('data',d=>{JSON.parse(d.toString()).forEach(t=>console.log(t.webSocketDebuggerUrl,'|',t.title))})\""
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "license": "MIT",
+  "keywords": ["cdp", "screenshot", "ocr", "vision", "macos", "browser"]
+}
